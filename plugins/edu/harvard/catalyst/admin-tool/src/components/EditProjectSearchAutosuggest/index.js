@@ -105,9 +105,9 @@ export const EditProjectSearchAutosuggest = ({selectedProject}) => {
                 currectProgressPercent = Math.round(((progNum-1) / progNumTotal) * 100);
             }
 
-            if(currectProgressPercent === 100 && (status === SEARCH_AUTOSUGGEST_STATUS.RUNNING_TOTALNUM
-                || status === SEARCH_AUTOSUGGEST_STATUS.RUNNING_AUTOSUGGEST)){
-                currectProgressPercent = 99;
+            if((status === SEARCH_AUTOSUGGEST_STATUS.ERROR
+                || status === SEARCH_AUTOSUGGEST_STATUS.FINISHED)){
+                currectProgressPercent = 100;
             }
         }
 
