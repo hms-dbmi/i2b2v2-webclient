@@ -51,7 +51,7 @@ export const EditProjectSearchAutosuggest = ({selectedProject}) => {
 
     const SEARCH_AUTOSUGGEST_ONTOLOGY_TYPE_MAPPING = {};
     SEARCH_AUTOSUGGEST_ONTOLOGY_TYPE_MAPPING[SEARCH_AUTOSUGGEST_ONT_TYPE_OPTION.ACT] = "with ACT ontology";
-    SEARCH_AUTOSUGGEST_ONTOLOGY_TYPE_MAPPING[SEARCH_AUTOSUGGEST_ONT_TYPE_OPTION.OTHER]= "with other ontology";
+    SEARCH_AUTOSUGGEST_ONTOLOGY_TYPE_MAPPING[SEARCH_AUTOSUGGEST_ONT_TYPE_OPTION.ALL]= "with any ontology";
 
     const handleCreateSearchAutosuggest = () => {
         const dataInput = {
@@ -193,8 +193,8 @@ export const EditProjectSearchAutosuggest = ({selectedProject}) => {
                                 <MenuItem key={"act"} value={"act"}>
                                     {"ACT"}
                                 </MenuItem>
-                                <MenuItem key={"other"} value={"other"}>
-                                    {"other"}
+                                <MenuItem key={"all"} value={"all"}>
+                                    {"any"}
                                 </MenuItem>
                             </TextField>
 

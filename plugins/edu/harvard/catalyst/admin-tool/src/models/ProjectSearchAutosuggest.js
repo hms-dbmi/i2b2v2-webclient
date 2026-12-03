@@ -38,5 +38,5 @@ export const SEARCH_AUTOSUGGEST_TOTALNUM_OPTION = {
 
 export const SEARCH_AUTOSUGGEST_ONT_TYPE_OPTION = {
     ACT: "act",
-    OTHER: "other",
+    ALL: "all",
 }
