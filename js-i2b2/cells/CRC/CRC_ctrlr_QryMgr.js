@@ -353,20 +353,8 @@ i2b2.CRC.ctrlr.QueryMgr._callbackGetQueryMaster.callback = function(results) {
             // update counter
             if (stats[rec.status] === undefined) stats[rec.status] = 0;
             stats[rec.status]++;
-
-            // get the patient count
-            try {
-                let pCount = parseInt(i2b2.h.XPath(qriList[0], 'descendant-or-self::set_size')[0].firstChild.nodeValue);
-                if (i2b2.PM.model.isObfuscated) {
-                    if (i2b2.UI.cfg.useFloorThreshold && pCount < i2b2.UI.cfg.floorThresholdNumber) {
-                        pCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
-                    } else {
-                        pCount = pCount.toString() + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
-                    }
-                }
-                i2b2.CRC.model.runner.patientCount = pCount
-            } catch(e) {}
         }
+        i2b2.CRC.ctrlr.QueryMgr._updatePatientCount(qriList);
         i2b2.CRC.model.runner.queryResultInstances = idQRI;
         i2b2.CRC.model.runner.progress = stats;
 
@@ -383,6 +371,34 @@ i2b2.CRC.ctrlr.QueryMgr._callbackGetQueryMaster.callback = function(results) {
         // Start the query status panel (but only if real-time polling is enabled)!
         if (!i2b2.CRC.model.runner.isCancelled && i2b2.CRC.QueryStatus.realtimePolling) i2b2.CRC.QueryStatus.start(i2b2.CRC.model.runner.idQueryInstance, $(".CRC_QS_view")[0]);
     }
+};
+
+
+// ================================================================================================== //
+i2b2.CRC.ctrlr.QueryMgr._updatePatientCount = function(qriList) {
+    const getValue = i2b2.h.getXNodeVal;
+    const firstCount = getValue(qriList[0], 'set_size');
+    if (firstCount === undefined) return;
+
+    let patientCount = parseInt(firstCount);
+    if (i2b2.PM.model.isObfuscated) {
+        const countResult = Array.from(qriList).find(
+            result => getValue(result, 'query_result_type/name') === "PATIENT_COUNT_XML"
+        );
+        const suppressedLabel = i2b2.CRC.Obfuscate.suppressedPatientCountLabel(
+            getValue(countResult, 'set_size'),
+            getValue(countResult, 'query_result_type/name'),
+            getValue(countResult, 'query_status_type/name')
+        );
+        if (suppressedLabel !== undefined) {
+            patientCount = suppressedLabel;
+        } else if (i2b2.UI.cfg.useFloorThreshold && patientCount < i2b2.UI.cfg.floorThresholdNumber) {
+            patientCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
+        } else {
+            patientCount = patientCount.toString() + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
+        }
+    }
+    i2b2.CRC.model.runner.patientCount = patientCount;
 };
 
 
@@ -457,24 +473,12 @@ i2b2.CRC.ctrlr.QueryMgr._callbackGetQueryStatus.callback = function(results) {
         // update counter
         if (stats[rec.status] === undefined) stats[rec.status] = 0;
         stats[rec.status]++;
-
-        // get the patient count
-        try {
-            let pCount = parseInt(i2b2.h.XPath(qriList[0], 'descendant-or-self::set_size')[0].firstChild.nodeValue);
-            if (i2b2.PM.model.isObfuscated) {
-                if (i2b2.UI.cfg.useFloorThreshold && pCount < i2b2.UI.cfg.floorThresholdNumber) {
-                    pCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
-                } else {
-                    pCount = pCount.toString() + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
-                }
-            }
-            i2b2.CRC.model.runner.patientCount = pCount
-        } catch(e) {}
     }
 
     // check for errors
     if (typeof stats["ERROR"] !== "undefined") i2b2.CRC.model.runner.hasError = true;
 
+    i2b2.CRC.ctrlr.QueryMgr._updatePatientCount(qriList);
     i2b2.CRC.model.runner.queryResultInstances = idQRI;
     i2b2.CRC.model.runner.progress = stats;
 
