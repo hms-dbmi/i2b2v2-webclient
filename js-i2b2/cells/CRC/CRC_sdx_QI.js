@@ -161,18 +161,15 @@ i2b2.sdx.TypeControllers.QI.getChildRecords = function(sdxParentNode, onComplete
             } catch (e) {
                 o.title = i2b2.h.getXNodeVal(ps[i1], 'name');
             }
-            if (i2b2.h.getXNodeVal(ps[i1], 'query_result_type/name') === "PATIENT_COUNT_XML") { //nw096
-                let setSize = i2b2.h.getXNodeVal(ps[i1], 'query_result_instance/set_size');
-                setSize = i2b2.CRC.Obfuscate.obfuscatedValue(setSize);
-                setSize.replaceAll("≤", "&lt;");
-                setSize.replaceAll("±", "&plusmn;");
+            const queryStatusType = i2b2.h.XPath(ps[i1], 'query_status_type/name/text()')[0].nodeValue;
+            o.result_type = i2b2.h.XPath(ps[i1], 'query_result_type/name/text()')[0].nodeValue;
+            if (o.result_type === "PATIENT_COUNT_XML") {
+                const setSize = i2b2.CRC.Obfuscate.suppressedPatientCountLabel(o.size, o.result_type, queryStatusType)
+                    ?? i2b2.CRC.Obfuscate.obfuscatedValue(o.size);
                 o.title += " is <span class='setSize'>" + setSize + "</span>";
             }
 
-            const queryStatusType = i2b2.h.XPath(ps[i1], 'query_status_type/name/text()')[0].nodeValue;
             if (queryStatusType !== "COMPLETED") o.title += " - " + queryStatusType;
-
-            o.result_type = i2b2.h.XPath(ps[i1], 'query_result_type/name/text()')[0].nodeValue;
             let sdxDataNode;
             switch (o.result_type) {
                 case "PATIENT_ENCOUNTER_SET":

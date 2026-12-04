@@ -6,6 +6,15 @@ i2b2.CRC.Obfuscate = {};
 // mirror the user's obfuscation state (set by the PM cell at login, before the cells are loaded)
 i2b2.CRC.Obfuscate.isObfuscated = i2b2.PM.model.isObfuscated;
 
+i2b2.CRC.Obfuscate.suppressedPatientCountLabel = function(count, resultType, status) {
+    if (i2b2.PM.model.isObfuscated &&
+        resultType === "PATIENT_COUNT_XML" &&
+        (status === "FINISHED" || status === "COMPLETED") &&
+        (count === 0 || count === "0")) {
+        return "Below minimum value";
+    }
+};
+
 i2b2.CRC.Obfuscate.obfuscatedValue = function(number, floorValue, obfuscateValue) {
     // this function is used by all the breakdown modules to generate the display numbers
     number = parseInt(number);
