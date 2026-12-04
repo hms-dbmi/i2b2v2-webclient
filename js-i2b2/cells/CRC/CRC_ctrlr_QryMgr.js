@@ -395,7 +395,7 @@ i2b2.CRC.ctrlr.QueryMgr._updatePatientCount = function(qriList) {
         } else if (i2b2.UI.cfg.useFloorThreshold && patientCount < i2b2.UI.cfg.floorThresholdNumber) {
             patientCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
         } else {
-            patientCount = patientCount.toString() + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
+            patientCount = patientCount.toString() + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
         }
     }
     i2b2.CRC.model.runner.patientCount = patientCount;
