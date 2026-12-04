@@ -108,6 +108,9 @@ i2b2.ONT.ctrlr.Search = {
                     i2b2.ONT.model.searchResultsExceeded = true;
                 } else {
                     hasError = true;
+                    compatibilityError = useServerAllCategoriesSearch &&
+                        inSearchData.Category === "ALL CATEGORIES" &&
+                        String(status).trim().toLowerCase() === "database error";
                 }
             }
             if (!hasError) {
@@ -126,7 +129,7 @@ i2b2.ONT.ctrlr.Search = {
                         i2b2.ONT.ctrlr.Search.addResultNode(c[i], true);
                     }
                 }
-            } else {
+            } else if (!compatibilityError) {
                 alert("An error has occurred in the Cell's AJAX library.\n Press F12 for more information");
             }
 
