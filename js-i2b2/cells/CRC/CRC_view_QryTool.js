@@ -391,7 +391,8 @@ i2b2.CRC.view.QT.loadResultTypes = function() {
                 ...i2b2.CRC.model.requestTypes,
                 ...i2b2.CRC.model.userRequestTypes,
                 ...i2b2.CRC.model.projectRequestTypes,
-                ...i2b2.CRC.model.dataExportTypes
+                ...i2b2.CRC.model.dataExportTypes,
+                ...i2b2.CRC.model.resultTypes
             };
             for (const vizCode in groupList) {
                 if (vizQrsConfigMapping?.[vizCode] === undefined) vizQrsConfigMapping[vizCode] = {};
