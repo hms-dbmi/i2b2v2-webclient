@@ -473,8 +473,8 @@ i2b2.ONT.view.search.initSearchOptions = function(){
                                 });
                             }*/
 
-                            const isSearching = $("#i2b2OntSearchStatus").is(':visible');
-                            if(c.length > 0 && !isSearching){
+                            const searchStatus = $("#i2b2OntSearchStatus").text();
+                            if(c.length > 0 && searchStatus !== "Searching..."){
                                 let dropdownElement = document.getElementById('searchTerm');
                                 let bsDropdown = new bootstrap.Dropdown(dropdownElement);
                                 bsDropdown.show();
