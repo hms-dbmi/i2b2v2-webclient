@@ -292,9 +292,15 @@ i.srTooltip.warn {
 }
 
 #suggestion-list .dropdown-item {
-    width: 80%;
+    width: 90%;
     padding-left: 0.4em;
     display: inline-block;
+    white-space: normal;
+}
+
+#suggestion-list.dropdown-menu {
+    max-width: 50%;
+    width: 50%;
 }
 
 
