@@ -374,7 +374,7 @@ i2b2.ONT.view.search.initSearchOptions = function(){
                 const suggestList = $("#suggestion-list");
                 suggestList.addClass('d-none');
 
-                if(e.target.value.length >= 4){
+                if(e.target.value.length >= 3){
                     let search_info = {};
                     search_info.Category = "@";
                     search_info.Strategy = "contains";
