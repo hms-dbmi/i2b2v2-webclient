@@ -86,6 +86,7 @@ const parseAllQueryListXml = (queryListXml) => {
             let status = '';
             let patientCount = null;
             let requestList = [];
+            let breakdownsList = [];
             let resultInstanceId = null;
             let queryInstanceId = null;
             let startDate = null;
@@ -108,22 +109,21 @@ const parseAllQueryListXml = (queryListXml) => {
                     let resultInstanceId =  queryResultInstanceType.getElementsByTagName('result_instance_id');
                     resultInstanceId = resultInstanceId.length > 0 ? resultInstanceId[0].childNodes[0].nodeValue: null;
                     let queryResultType = queryResultInstanceType.getElementsByTagName('query_result_type');
-
+                    let queryStatusType = queryResultInstanceType.getElementsByTagName('query_status_type');
 
                     let resultEndDate = queryResultInstanceType.getElementsByTagName('end_date');
                     resultEndDate = resultEndDate.length > 0 && resultEndDate[0].childNodes.length !== 0 ? resultEndDate[0].childNodes[0].nodeValue : ''
-
 
                     let visualAttributeType = null;
                     if(queryResultType.length > 0){
                         queryResultType =  queryResultType[0];
                         visualAttributeType = queryResultType.getElementsByTagName('visual_attribute_type');
                         visualAttributeType = visualAttributeType.length > 0 && visualAttributeType[0].childNodes.length !== 0 ? visualAttributeType[0].childNodes[0].nodeValue : null;
-                        let requestId = queryResultType.getElementsByTagName('name');
-                        if(requestId.length > 0 && requestId[0].childNodes.length !== 0) {
-                            requestId = requestId[0].childNodes[0].nodeValue;
+                        let queryResultTypeName = queryResultType.getElementsByTagName('name');
+                        if(queryResultTypeName.length > 0 && queryResultTypeName[0].childNodes.length !== 0) {
+                            queryResultTypeName = queryResultTypeName[0].childNodes[0].nodeValue;
                         }
-                        if(requestId === "PATIENT_COUNT_XML"){
+                        if(queryResultTypeName === "PATIENT_COUNT_XML"){
                             patientCount = queryResultInstanceType.getElementsByTagName('set_size');
                             patientCount = patientCount.length > 0 && patientCount[0].childNodes.length !== 0 ? patientCount[0].childNodes[0].nodeValue : '';
                         }
@@ -133,11 +133,11 @@ const parseAllQueryListXml = (queryListXml) => {
                             let request = {resultInstanceId};
 
                             let requestDescription = queryResultType.getElementsByTagName('description');
-                            if(requestId.length > 0) {
-                                const tableId = parseInt(requestId.replace("RPDO_", ""));
+                            if(queryResultTypeName.length > 0) {
+                                const tableId = parseInt(queryResultTypeName.replace("RPDO_", ""));
                                 if(!isNaN(tableId)){
                                     request.tableId = tableId;
-                                    request.isRPDO = requestId.toUpperCase().includes("RPDO_");
+                                    request.isRPDO = queryResultTypeName.toUpperCase().includes("RPDO_");
                                 }
                             }
                             if(requestDescription.length > 0 && requestDescription[0].childNodes.length !== 0) {
@@ -145,6 +145,33 @@ const parseAllQueryListXml = (queryListXml) => {
                                 requestList.push(request);
                             }
                         }else{
+                            let breakdownDescription = queryResultType.getElementsByTagName('description');
+                            let startDate = queryResultInstanceType.getElementsByTagName('start_date');
+                            let endDate = queryResultInstanceType.getElementsByTagName('end_date');
+
+                            if(queryResultTypeName !== "PATIENT_COUNT_XML" && breakdownDescription.length > 0 && breakdownDescription[0].childNodes.length !== 0) {
+                                let breakdown = {resultInstanceId, name: queryResultTypeName};
+
+                                breakdown.description = decode(breakdownDescription[0].childNodes[0].nodeValue);
+
+                                if(queryStatusType.length > 0){
+                                    let queryStatusTypeName = queryStatusType[0].getElementsByTagName('name');
+                                    if(queryStatusTypeName.length > 0 && queryStatusTypeName[0].childNodes.length !== 0) {
+                                        queryStatusTypeName = queryStatusTypeName[0].childNodes[0].nodeValue;
+                                        breakdown.status = queryStatusTypeName;
+                                    }
+                                }
+
+                                if(startDate.length >0){
+                                    breakdown.startDate = startDate[0].childNodes[0].nodeValue;
+                                }
+
+                                if(endDate.length > 0){
+                                    breakdown.endDate = endDate[0].childNodes[0].nodeValue;
+                                }
+                                breakdownsList.push(breakdown);
+                            }
+
                             if(resultEndDate.length > 0) {
                                 if(latestEndDate != null && DateTime.fromISO(resultEndDate) > DateTime.fromISO(latestEndDate)){
                                     latestEndDate = resultEndDate;
@@ -156,7 +183,7 @@ const parseAllQueryListXml = (queryListXml) => {
                     }
                 }
             }
-            exportRequestList.push({id: queryId, queryName, queryInstanceId, startDate, endDate: latestEndDate, status, patientCount, userId, dataRequests: requestList, resultInstanceId, projectId, deleteDate});
+            exportRequestList.push({id: queryId, queryName, queryInstanceId, startDate, endDate: latestEndDate, status, patientCount, userId, dataRequests: requestList, breakdowns: breakdownsList, resultInstanceId, projectId, deleteDate});
         }
     }
 

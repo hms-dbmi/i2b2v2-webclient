@@ -1,0 +1,33 @@
+.BreakdownsTableView {
+  overflow: hidden;
+
+  .MuiDataGrid-columnHeaders{
+    height: 2.5em;
+  }
+
+  .MuiDataGrid-columnHeader, .MuiDataGrid-sortButton{
+    background-color: transparent !important;
+  }
+
+  .MuiDataGrid-columnHeaderTitle {
+    white-space: normal
+  }
+
+  .header, .headerNumeric {
+    background-color: #ed9b40 !important;
+  }
+
+  .headerNumeric {
+    .MuiDataGrid-columnHeaderDraggableContainer {
+      flex-direction: row !important;
+    }
+
+    .MuiDataGrid-columnHeaderTitleContainer{
+      flex-direction: row !important;
+    }
+  }
+
+  .MuiDataGrid-cell--textRight {
+    text-align: left !important;
+  }
+}

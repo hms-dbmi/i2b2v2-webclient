@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import {QueryStatus} from "./QueryStatus";
 import {ExportRequest} from "./ExportRequest";
+import {Breakdown} from "./Breakdown";
 
 export const Query = ({
     id = null,
@@ -8,6 +9,7 @@ export const Query = ({
     name= "",
     project= "",
     dataRequests = [],
+    breakdowns=[],
     startDate = null,
     deleteDate = null,
     patientCount = null,
@@ -21,6 +23,7 @@ export const Query = ({
     name,
     project,
     dataRequests,
+    breakdowns,
     startDate,
     deleteDate,
     patientCount,
@@ -36,6 +39,7 @@ Query.propTypes = {
     name:  PropTypes.string.isRequired,
     project: PropTypes.number.isRequired,
     dataRequests: PropTypes.arrayOf(ExportRequest).isRequired,
+    breakdowns: PropTypes.arrayOf(Breakdown).isRequired,
     startDate: PropTypes.instanceOf(Date).isRequired,
     deleteDate: PropTypes.instanceOf(Date).isRequired,
     patientCount: PropTypes.number.isRequired,
