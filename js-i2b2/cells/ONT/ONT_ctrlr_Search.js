@@ -175,7 +175,7 @@ i2b2.ONT.ctrlr.Search = {
         searchOptions.ont_hidden_records = i2b2.ONT.view.nav.params.hiddens;
         searchOptions.ont_reduce_results = false;
         searchOptions.ont_hierarchy = false;
-        searchOptions.ont_keyname = "true";
+        searchOptions.ont_keyname = useAncestorSearch ? "false" : "true";
         searchOptions.ont_ancestors = useAncestorSearch ? "true" : "false";
         searchOptions.ont_reduced_results = useAncestorSearch ? "" : 'reducedResults="true"';
         searchOptions.ont_search_strategy = inSearchData.Strategy;
