@@ -3,7 +3,7 @@ import {QUERIES} from "../actions";
 import {createSlice} from "@reduxjs/toolkit";
 import {defaultState} from "../defaultState";
 import {DateTime} from "luxon";
-import {ExportRequest} from "../models";
+import {Breakdown, ExportRequest} from "../models";
 
 export const queriesSlice = createSlice({
     name: QUERIES,
@@ -42,6 +42,22 @@ export const queriesSlice = createSlice({
                             description: request.description,
                             isRPDO: request.isRPDO,
                         });
+                    }),
+                    breakdowns: query.breakdowns.map(breakdown => {
+                        const status = QUERY_STATUSES.convertI2b2Status(breakdown.status);
+                        let runTime = null;
+                        if(breakdown.startDate && breakdown.endDate){
+                            let startDate = DateTime.fromISO(query.startDate);
+                            let endDate = DateTime.fromISO(query.endDate);
+                            runTime = ((endDate - startDate) / 1000).toFixed(1);
+                        }
+
+                        return Breakdown({
+                            resultInstanceId:  breakdown.resultInstanceId,
+                            description: breakdown.description,
+                            status: QueryStatus({status, i2b2Status: breakdown.status}),
+                            runTime
+                        })
                     }),
                     startDate: startDate.toJSDate(),
                     deleteDate: deleteDate,

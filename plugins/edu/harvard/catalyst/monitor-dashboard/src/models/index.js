@@ -34,4 +34,5 @@ export { EventConstraint, EVENT_CONSTRAINT_OPERATOR } from "./EventConstraint";
 export { EventConstraintQuery, EVENT_JOIN_COLUMN, EVENT_CONSTRAINT_AGGREGATE_OPERATOR } from "./EventConstraintQuery";
 export { EventGroup } from "./EventGroup";
 export { TimeSpan, TIMESPAN_OPERATOR, TIMESPAN_UNIT } from "./TimeSpan";
+export { Breakdown } from "./Breakdown";
 
