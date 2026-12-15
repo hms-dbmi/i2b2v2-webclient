@@ -1,90 +1,148 @@
-import React, { useState } from "react";
-import {DataGrid} from "@mui/x-data-grid";
-import "./BreakdownsTableView.scss";
-import {Box} from "@mui/material";
+import React, {useEffect} from "react";
+import {Box,
+    Paper,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    TableSortLabel} from "@mui/material";
+import { visuallyHidden } from '@mui/utils';
 import {QUERY_STATUSES} from "../../../models";
+import "./BreakdownsTableView.scss";
 
 export const BreakdownsTableView = ({breakdowns}) => {
-    const [paginationModel, setPaginationModel] = useState({ pageSize: 25, page: 0});
+        const [order, setOrder] = React.useState('desc');
+        const [orderBy, setOrderBy] = React.useState('date');
+        const [sortedBreakdowns, setSortedBreakdowns] = React.useState([]);
 
-    const columns = [
-        {
-            field: 'description',
-            headerName: 'Breakdown',
-            headerClassName: "header",
-            sortable: true,
-            disableReorder: true,
-            minWidth: 150,
-            flex: 2,
-        },
-        {
-            field: 'status',
-            headerName: 'Status',
-            headerClassName: "header",
-            sortable: true,
-            disableReorder: true,
-            minWidth: 100,
-            flex: 1,
-            valueGetter: (qstatus) => {
-                let queryStatus = qstatus.status.name;
-
-                if(queryStatus === QUERY_STATUSES.statuses.UNKNOWN.name){
-                    queryStatus = qstatus.i2b2Status;
-                }
-                return queryStatus;
+        const headCells = [
+            {
+                id: 'description',
+                numeric: false,
+                disablePadding: false,
+                label: 'Breakdown',
             },
-            renderCell: (param) => {
-                let queryStatus = param.row.status.status.name;
+            {
+                id: 'status',
+                numeric: false,
+                disablePadding: false,
+                label: 'Status',
+            },
+            {
+                id: 'runTime',
+                numeric: false,
+                disablePadding: false,
+                label: 'Run Time',
+            },
+        ];
 
-                if(queryStatus === QUERY_STATUSES.statuses.UNKNOWN.name){
-                    queryStatus = param.row.status.i2b2Status;
-                }
-                return (
-                    <div className={"QueryStatus"}>
-                        <div>{queryStatus}</div>
-                    </div>
-                );
-            }
-        },
-        {
-            field: 'runTime',
-            headerName: 'Run Time',
-            headerClassName: "headerNumeric",
-            sortable: true,
-            disableReorder: true,
-            type: 'number',
-            flex: 1,
-            valueFormatter: (value) => {
-                return value ? value + " secs" : "";
-            }
+        const EnhancedTableHead = (props) => {
+            const { order, orderBy, onRequestSort } =
+                props;
+            const createSortHandler = (property) => (event) => {
+                onRequestSort(event, property);
+            };
+
+            return (
+                <TableHead className={"header"}>
+                    <TableRow className={"header"}>
+                        {headCells.map((headCell) => (
+                            <TableCell
+                                key={headCell.id}
+                                align={headCell.numeric ? 'right' : 'left'}
+                                padding={headCell.disablePadding ? 'none' : 'normal'}
+                                sortDirection={orderBy === headCell.id ? order : false}
+                            >
+                                <TableSortLabel
+                                    active={orderBy === headCell.id}
+                                    direction={orderBy === headCell.id ? order : 'asc'}
+                                    onClick={createSortHandler(headCell.id)}
+                                >
+                                    {headCell.label}
+                                    {orderBy === headCell.id ? (
+                                        <Box component="span" sx={visuallyHidden}>
+                                            {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                                        </Box>
+                                    ) : null}
+                                </TableSortLabel>
+                            </TableCell>
+                        ))}
+                    </TableRow>
+                </TableHead>
+            );
         }
-    ];
 
+        const handleRequestSort = (event, property) => {
+            const isAsc = orderBy === property && order === 'asc';
+            setOrder(isAsc ? 'desc' : 'asc');
+            setOrderBy(property);
 
-    const getRowId = (row) =>{
-        return row.resultInstanceId;
+            const resortedBreakdowns = [...sortedBreakdowns].sort(getComparator(order,property));
+            setSortedBreakdowns(resortedBreakdowns);
+        };
+
+        const descendingComparator = (a, b, orderBy) => {
+            if(orderBy === "date"){
+
+            }
+            if (b[orderBy] < a[orderBy]) {
+                return -1;
+            }
+            if (b[orderBy] > a[orderBy]) {
+                return 1;
+            }
+            return 0;
+        }
+
+    const getComparator = (order, orderBy) => {
+        return order === 'desc'
+            ? (a, b) => descendingComparator(a, b, orderBy)
+            : (a, b) => -descendingComparator(a, b, orderBy);
     }
 
-    return(
-        <Box className={"BreakdownsTableView"}>
-            <DataGrid
-                style={{background:"white"}}
-                className={"BreakdownsTableViewGrid"}
-                rows={breakdowns}
-                columns={columns}
-                getRowId={getRowId}
-                showCellVerticalBorder={true}
-                disableRowSelectionOnClick
-                initialState={{
-                    sorting: {
-                        sortModel: [{field:'name',sort:'desc'}]
-                    }
-                }}
-                pageSizeOptions={[25, 50, 100]}
-                paginationModel={paginationModel}
-                onPaginationModelChange={setPaginationModel}
-                getRowHeight={() => 'auto'}
-            />
+    useEffect(() => {
+        if(breakdowns.length > 0){
+            setSortedBreakdowns(breakdowns);
+        }
+    }, [breakdowns]);
+
+    return (
+        <Box className={"BreakdownsTableView"} style={{display: 'flex', flexDirection: 'column'}}>
+            <TableContainer component={Paper} sx={{ maxHeight: 250 }}>
+                <Table stickyHeader sx={{ minWidth: 50 }} size="small" aria-label="simple table">
+                    <EnhancedTableHead
+                        order={order}
+                        orderBy={orderBy}
+                        onRequestSort={handleRequestSort}
+                        rowCount={sortedBreakdowns.length}
+                    />
+                    <TableBody>
+                        {sortedBreakdowns.map((row) => (
+                            <>
+                                <TableRow
+                                    key={row.description}
+                                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+                                >
+                                    <TableCell className={"descriptionColumnNoExpand mainNoBorder"} component="td" scope="row" title={row.description}>
+
+                                        <div className={"descriptionColumnLabel"}>
+                                            {row.description}
+                                        </div>
+                                    </TableCell>
+                                    <TableCell component="td" scope="row">
+                                        {row.status.status === QUERY_STATUSES.statuses.UNKNOWN ? row.status.i2b2Status: row.status.status.name}
+                                    </TableCell>
+                                    <TableCell align="left">
+                                        { row.status.status !== QUERY_STATUSES.statuses.PROCESSING && row.runTime ? row.runTime + " secs" :  ""}
+                                    </TableCell>
+                                </TableRow>
+                            </>
+                        ))}
+                    </TableBody>
+                </Table>
+            </TableContainer>
         </Box>
     )
 }
