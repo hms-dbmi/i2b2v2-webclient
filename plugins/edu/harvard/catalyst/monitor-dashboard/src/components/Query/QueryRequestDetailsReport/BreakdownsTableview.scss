@@ -1,0 +1,10 @@
+.BreakdownsTableView {
+
+  .MuiTableRow-root.MuiTableRow-head, .MuiTableCell-stickyHeader {
+    background-color: #ed9b40 !important;
+  }
+
+  .MuiTableContainer-root {
+    max-height: 40em;
+  }
+}

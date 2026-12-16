@@ -11,6 +11,7 @@ import {
     TIMESPAN_UNIT,
     TIMESPAN_OPERATOR
 } from "models";
+import {BreakdownsTableView} from "./BreakdownsTableView";
 
 export const QueryRequestDetailsReport = ({patientCountStr, queryRow}) => {
     const queryRequestDetails = useSelector((state) => state.queryRequestDetails);
@@ -307,6 +308,12 @@ export const QueryRequestDetailsReport = ({patientCountStr, queryRow}) => {
         )
     }
 
+    const displayBreakdownsInfo = () => {
+        if(breakdowns.length > 0) {
+            <h2 className="sub-title">Query Results</h2>
+
+        }
+    }
     return (
         <Box className={"QueryRequestDetailsReport"}>
             This query was performed by username {queryRequestDetails.username}  on {queryRow.startDate.toLocaleDateString()} at {queryRow.startDate.toLocaleTimeString()}.
@@ -340,6 +347,11 @@ export const QueryRequestDetailsReport = ({patientCountStr, queryRow}) => {
             }
 
             {(queryRow.queryStatus.status !== QUERY_STATUSES.statuses.FINISHED ||  patientCountStr.length === 0) && <Box> Status: {queryRow.queryStatus.status !== QUERY_STATUSES.statuses.UNKNOWN ? queryRow.queryStatus.status.name: queryRow.queryStatus.i2b2Status} </Box>}
+
+            {queryRow.breakdowns.length > 0 && <div>
+                <h2 className="sub-title">Breakdowns</h2>
+                <BreakdownsTableView breakdowns={queryRow.breakdowns}/>
+            </div>}
         </Box>
     );
 }
