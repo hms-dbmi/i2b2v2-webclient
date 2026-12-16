@@ -287,7 +287,7 @@ i2b2.CRC.QueryStatus._getTitle = function(resultType, oRecord, oXML) {
             // create the title using shrine setting
             if (oRecord.size >= 10) {
                 if (i2b2.PM.model.isObfuscated) {
-                    title = t+" - "+oRecord.size + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" encounters";
+                    title = t+" - "+oRecord.size + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" encounters";
                 } else {
                     title = t;
                 }
@@ -309,7 +309,7 @@ i2b2.CRC.QueryStatus._getTitle = function(resultType, oRecord, oXML) {
             // create the title using shrine setting
             if (oRecord.size >= 10) {
                 if (i2b2.PM.model.isObfuscated) {
-                    title = p+" - "+oRecord.size + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" patients";
+                    title = p+" - "+oRecord.size + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" patients";
                 } else {
                     title = p;
                 }
@@ -333,7 +333,7 @@ i2b2.CRC.QueryStatus._getTitle = function(resultType, oRecord, oXML) {
             // create the title using shrine setting
             if (oRecord.size >= 10) {
                 if (i2b2.PM.model.isObfuscated) {
-                    title = x+" - "+oRecord.size + "±" + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" patients";
+                    title = x+" - "+oRecord.size + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString()+" patients";
                 } else {
                     title = x+" - "+oRecord.size+" patients";
                 }
