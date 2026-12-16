@@ -21,7 +21,7 @@ i2b2.UI.cfg = {
 
     obfuscatedDisplayNumber: 3, /* [Default: 3] Display number after plus/minus for obfuscated results.
                                   Control the real obfuscation value from server in CRC properties. */
-    useFloorThreshold: 3, /* [Default: false] If true, any result below floorThresholdNumber shows as 'Less Than {floorThresholdNumber}' */
+    useFloorThreshold: true, /* [Default: false] If true, any result below floorThresholdNumber shows as 'Less Than {floorThresholdNumber}' */
     floorThresholdNumber: 3, /* [Default: 10] Threshold for low number of results */
     floorThresholdText: "<= ", // [Default: "Less Than "] Text that is prefixed before floorThresholdNumber (include trailing space)
     useExpandedLabFlags: false,
