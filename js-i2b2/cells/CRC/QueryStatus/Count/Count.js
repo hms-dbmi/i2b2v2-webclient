@@ -111,7 +111,9 @@ export default class Count {
                 sitesContainer.innerHTML = status + ": " + sitesDone + " out of " + sitesTotal + " sites reporting";
                 sitesContainer.style.display = "block";
             } else {
-                countEl.innerHTML = i2b2.CRC.Obfuscate.obfuscatedValue(parseInt(count));
+                countEl.innerHTML = i2b2.CRC.Obfuscate.suppressedPatientCountLabel(
+                    count, this.record.QRS_Type, status[0]?.textContent
+                ) ?? i2b2.CRC.Obfuscate.obfuscatedValue(parseInt(count));
             }
             // show everything
              refContainer.style.display = 'block';

@@ -189,12 +189,12 @@ let parseData = function(xmlData) {
         entryRecord.obfuscateNumber = params[i2].getAttribute("obfuscatedDisplayNumber");
         entryRecord.display = i2b2.CRC.Obfuscate.obfuscatedValue(entryRecord.value, entryRecord.floorThreshold, entryRecord.obfuscateNumber);
 
-        if(entryRecord.display.indexOf("±") !== -1){
+        if (entryRecord.display.includes(i2b2.CRC.Obfuscate.noiseSeparator)) {
             breakdown.isObfuscated = true;
         }
 
-        // fix issues with MS Excel's use of Microsoft-codepages
-        entryRecord.display = entryRecord.display.replaceAll('±', ' +/- ');
+        // Legacy Excel code-page workaround if the shared separator returns to Unicode:
+        // entryRecord.display = entryRecord.display.replaceAll('±', ' +/- ');
         // Override the display value if specified by server setting the "display" attribute
         if (typeof params[i2].attributes.display !== 'undefined') {
             entryRecord.value = i2b2.h.Unescape(entryRecord.value);
