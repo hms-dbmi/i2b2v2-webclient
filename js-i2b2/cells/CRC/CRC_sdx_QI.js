@@ -165,7 +165,6 @@ i2b2.sdx.TypeControllers.QI.getChildRecords = function(sdxParentNode, onComplete
                 let setSize = i2b2.h.getXNodeVal(ps[i1], 'query_result_instance/set_size');
                 setSize = i2b2.CRC.Obfuscate.obfuscatedValue(setSize);
                 setSize.replaceAll("≤", "&lt;");
-                //setSize.replaceAll("±", "&plusmn;");
                 o.title += " is <span class='setSize'>" + setSize + "</span>";
             }
 
