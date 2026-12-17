@@ -112,7 +112,7 @@ const parseAllQueryListXml = (queryListXml) => {
                     let queryStatusType = queryResultInstanceType.getElementsByTagName('query_status_type');
 
                     let resultEndDate = queryResultInstanceType.getElementsByTagName('end_date');
-                    resultEndDate = resultEndDate.length > 0 && resultEndDate[0].childNodes.length !== 0 ? resultEndDate[0].childNodes[0].nodeValue : ''
+                    resultEndDate = resultEndDate.length > 0 && resultEndDate[0].childNodes.length !== 0 ? resultEndDate[0].childNodes[0].nodeValue : '';
 
                     let visualAttributeType = null;
                     if(queryResultType.length > 0){
@@ -146,8 +146,8 @@ const parseAllQueryListXml = (queryListXml) => {
                             }
                         }else{
                             let breakdownDescription = queryResultType.getElementsByTagName('description');
-                            let startDate = queryResultInstanceType.getElementsByTagName('start_date');
-                            let endDate = queryResultInstanceType.getElementsByTagName('end_date');
+                            let breakdownStartDate = queryResultInstanceType.getElementsByTagName('start_date');
+                            let breakdownEndDate = queryResultInstanceType.getElementsByTagName('end_date');
 
                             if(queryResultTypeName !== "PATIENT_COUNT_XML" && breakdownDescription.length > 0 && breakdownDescription[0].childNodes.length !== 0) {
                                 let breakdown = {resultInstanceId, name: queryResultTypeName};
@@ -162,20 +162,22 @@ const parseAllQueryListXml = (queryListXml) => {
                                     }
                                 }
 
-                                if(startDate.length >0){
-                                    breakdown.startDate = startDate[0].childNodes[0].nodeValue;
+                                if(breakdownStartDate.length >0){
+                                    breakdown.startDate = breakdownStartDate[0].childNodes[0].nodeValue;
                                 }
 
-                                if(endDate.length > 0){
-                                    breakdown.endDate = endDate[0].childNodes[0].nodeValue;
+                                if(breakdownEndDate.length > 0){
+                                    breakdown.endDate = breakdownEndDate[0].childNodes[0].nodeValue;
                                 }
                                 breakdownsList.push(breakdown);
                             }
 
                             if(resultEndDate.length > 0) {
-                                if(latestEndDate != null && DateTime.fromISO(resultEndDate) > DateTime.fromISO(latestEndDate)){
+                                if(latestEndDate !== null && DateTime.fromISO(resultEndDate) > DateTime.fromISO(latestEndDate)){
                                     latestEndDate = resultEndDate;
-                                }else{
+                                }
+
+                                if(latestEndDate === null){
                                     latestEndDate = resultEndDate;
                                 }
                             }
