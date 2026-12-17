@@ -430,7 +430,7 @@ i2b2.ONT.view.search.initSearchOptions = function(){
 
                                 let label = highlightedName + (categoryDisplayName ? " - " +  categoryDisplayName : "") + "<span class='autosuggestCountHighlight'></span>";
 
-                                if(!isNaN(totalnum) && totalnum > -1)
+                                if(!isNaN(totalnum) && totalnum >= 0)
                                 {
                                     label = highlightedName + (categoryDisplayName ? " - " +  categoryDisplayName : "") + "<span class='autosuggestCountHighlight'> (" +  totalnum + ( " " + matchLabel)  + ")</span>";
                                 }
