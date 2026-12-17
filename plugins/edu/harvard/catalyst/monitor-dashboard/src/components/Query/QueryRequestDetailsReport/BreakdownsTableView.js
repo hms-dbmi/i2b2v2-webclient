@@ -84,13 +84,27 @@ export const BreakdownsTableView = ({breakdowns}) => {
         };
 
         const descendingComparator = (a, b, orderBy) => {
+            let itemA = a[orderBy];
+            let itemB  = b[orderBy];
+
+            if(orderBy === "status" && a[orderBy].status && b[orderBy].status){
+                itemA = a[orderBy].status.name;
+                itemB = b[orderBy].status.name;
+            }
+
+            if(orderBy === "runTime"){
+                itemA = Number(a[orderBy]);
+                itemB = Number(b[orderBy]);
+            }
+
             if(orderBy === "date"){
 
             }
-            if (b[orderBy] < a[orderBy]) {
+
+            if (itemB > itemA) {
                 return -1;
             }
-            if (b[orderBy] > a[orderBy]) {
+            if (itemB < itemA) {
                 return 1;
             }
             return 0;
