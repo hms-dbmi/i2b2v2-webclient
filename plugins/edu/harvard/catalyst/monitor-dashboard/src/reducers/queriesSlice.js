@@ -47,8 +47,8 @@ export const queriesSlice = createSlice({
                         const status = QUERY_STATUSES.convertI2b2Status(breakdown.status);
                         let runTime = null;
                         if(breakdown.startDate && breakdown.endDate){
-                            let startDate = DateTime.fromISO(query.startDate);
-                            let endDate = DateTime.fromISO(query.endDate);
+                            let startDate = DateTime.fromISO(breakdown.startDate);
+                            let endDate = DateTime.fromISO(breakdown.endDate);
                             runTime = ((endDate - startDate) / 1000).toFixed(1);
                         }
 
