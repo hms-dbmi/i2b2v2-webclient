@@ -54,3 +54,10 @@ span.sdxStyleCRC-QM::before {
 span.sdxStyleCRC-QMT::before {
 	background-image: url(sdx_CRC_QM.svg);
 }
+
+.setSize {
+	background: #C9F3C9;
+	font-weight:bold;
+	padding: 2px;
+	color: #0C5D0C;
+}
