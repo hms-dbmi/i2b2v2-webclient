@@ -13,102 +13,99 @@ import {QUERY_STATUSES} from "../../../models";
 import "./BreakdownsTableView.scss";
 
 export const BreakdownsTableView = ({breakdowns}) => {
-        const [order, setOrder] = React.useState('desc');
-        const [orderBy, setOrderBy] = React.useState('date');
-        const [sortedBreakdowns, setSortedBreakdowns] = React.useState([]);
+    const [order, setOrder] = React.useState('asc');
+    const [orderBy, setOrderBy] = React.useState('description');
+    const [sortedBreakdowns, setSortedBreakdowns] = React.useState([]);
 
-        const headCells = [
-            {
-                id: 'description',
-                numeric: false,
-                disablePadding: false,
-                label: 'Breakdown',
-            },
-            {
-                id: 'status',
-                numeric: false,
-                disablePadding: false,
-                label: 'Status',
-            },
-            {
-                id: 'runTime',
-                numeric: false,
-                disablePadding: false,
-                label: 'Run Time',
-            },
-        ];
+    const headCells = [
+        {
+            id: 'description',
+            numeric: false,
+            disablePadding: false,
+            label: 'Breakdown',
+        },
+        {
+            id: 'status',
+            numeric: false,
+            disablePadding: false,
+            label: 'Status',
+        },
+        {
+            id: 'runTime',
+            numeric: false,
+            disablePadding: false,
+            label: 'Run Time',
+        },
+    ];
 
-        const EnhancedTableHead = (props) => {
-            const { order, orderBy, onRequestSort } =
-                props;
-            const createSortHandler = (property) => (event) => {
-                onRequestSort(event, property);
-            };
-
-            return (
-                <TableHead className={"header"}>
-                    <TableRow className={"header"}>
-                        {headCells.map((headCell) => (
-                            <TableCell
-                                key={headCell.id}
-                                align={headCell.numeric ? 'right' : 'left'}
-                                padding={headCell.disablePadding ? 'none' : 'normal'}
-                                sortDirection={orderBy === headCell.id ? order : false}
-                            >
-                                <TableSortLabel
-                                    active={orderBy === headCell.id}
-                                    direction={orderBy === headCell.id ? order : 'asc'}
-                                    onClick={createSortHandler(headCell.id)}
-                                >
-                                    {headCell.label}
-                                    {orderBy === headCell.id ? (
-                                        <Box component="span" sx={visuallyHidden}>
-                                            {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                                        </Box>
-                                    ) : null}
-                                </TableSortLabel>
-                            </TableCell>
-                        ))}
-                    </TableRow>
-                </TableHead>
-            );
-        }
-
-        const handleRequestSort = (event, property) => {
-            const isAsc = orderBy === property && order === 'asc';
-            setOrder(isAsc ? 'desc' : 'asc');
-            setOrderBy(property);
-
-            const resortedBreakdowns = [...sortedBreakdowns].sort(getComparator(order,property));
-            setSortedBreakdowns(resortedBreakdowns);
+    const EnhancedTableHead = (props) => {
+        const { order, orderBy, onRequestSort } =
+            props;
+        const createSortHandler = (property) => (event) => {
+            onRequestSort(event, property);
         };
 
-        const descendingComparator = (a, b, orderBy) => {
-            let itemA = a[orderBy];
-            let itemB  = b[orderBy];
+        return (
+            <TableHead className={"header"}>
+                <TableRow className={"header"}>
+                    {headCells.map((headCell) => (
+                        <TableCell
+                            key={headCell.id}
+                            align={headCell.numeric ? 'right' : 'left'}
+                            padding={headCell.disablePadding ? 'none' : 'normal'}
+                            sortDirection={orderBy === headCell.id ? order : false}
+                        >
+                            <TableSortLabel
+                                active={orderBy === headCell.id}
+                                direction={orderBy === headCell.id ? order : 'asc'}
+                                onClick={createSortHandler(headCell.id)}
+                            >
+                                {headCell.label}
+                                {orderBy === headCell.id ? (
+                                    <Box component="span" sx={visuallyHidden}>
+                                        {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                                    </Box>
+                                ) : null}
+                            </TableSortLabel>
+                        </TableCell>
+                    ))}
+                </TableRow>
+            </TableHead>
+        );
+    }
 
-            if(orderBy === "status" && a[orderBy].status && b[orderBy].status){
-                itemA = a[orderBy].status.name;
-                itemB = b[orderBy].status.name;
-            }
+    const handleRequestSort = (event, newOrderBy) => {
+        const isAsc = orderBy === newOrderBy && order === 'asc';
+        const newOrder = isAsc ? 'desc' : 'asc';
+        setOrder(newOrder);
+        setOrderBy(newOrderBy);
 
-            if(orderBy === "runTime"){
-                itemA = Number(a[orderBy]);
-                itemB = Number(b[orderBy]);
-            }
+        const resortedBreakdowns = [...sortedBreakdowns].sort(getComparator(newOrder, newOrderBy));
+        setSortedBreakdowns(resortedBreakdowns);
+    };
 
-            if(orderBy === "date"){
+    const descendingComparator = (a, b, orderBy) => {
+        let itemA = a[orderBy];
+        let itemB  = b[orderBy];
 
-            }
-
-            if (itemB > itemA) {
-                return -1;
-            }
-            if (itemB < itemA) {
-                return 1;
-            }
-            return 0;
+        if(orderBy === "status" && a[orderBy].status && b[orderBy].status){
+            itemA = a[orderBy].status.name;
+            itemB = b[orderBy].status.name;
         }
+
+        if(orderBy === "runTime"){
+            itemA = Number(a[orderBy]);
+            itemB = Number(b[orderBy]);
+        }
+
+        if (itemB < itemA) {
+            return -1;
+        }
+        if (itemB > itemA) {
+            return 1;
+        }
+        return 0;
+    };
 
     const getComparator = (order, orderBy) => {
         return order === 'desc'
@@ -118,7 +115,8 @@ export const BreakdownsTableView = ({breakdowns}) => {
 
     useEffect(() => {
         if(breakdowns.length > 0){
-            setSortedBreakdowns(breakdowns);
+            const resortedBreakdowns = [...breakdowns].sort(getComparator(order, orderBy));
+            setSortedBreakdowns(resortedBreakdowns);
         }
     }, [breakdowns]);
 
