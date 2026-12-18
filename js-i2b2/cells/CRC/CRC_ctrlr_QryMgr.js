@@ -358,7 +358,7 @@ i2b2.CRC.ctrlr.QueryMgr._callbackGetQueryMaster.callback = function(results) {
             try {
                 let pCount = parseInt(i2b2.h.XPath(qriList[0], 'descendant-or-self::set_size')[0].firstChild.nodeValue);
                 if (i2b2.PM.model.isObfuscated) {
-                    if (i2b2.UI.cfg.useFloorThreshold && pCount < i2b2.UI.cfg.floorThresholdNumber) {
+                    if ((i2b2.UI.cfg.useFloorThreshold || i2b2.PM.model.isObfuscated) && pCount < i2b2.UI.cfg.floorThresholdNumber) {
                         pCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
                     } else {
                         pCount = pCount.toString() + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();
@@ -462,7 +462,7 @@ i2b2.CRC.ctrlr.QueryMgr._callbackGetQueryStatus.callback = function(results) {
         try {
             let pCount = parseInt(i2b2.h.XPath(qriList[0], 'descendant-or-self::set_size')[0].firstChild.nodeValue);
             if (i2b2.PM.model.isObfuscated) {
-                if (i2b2.UI.cfg.useFloorThreshold && pCount < i2b2.UI.cfg.floorThresholdNumber) {
+                if ((i2b2.UI.cfg.useFloorThreshold || i2b2.PM.model.isObfuscated) && pCount < i2b2.UI.cfg.floorThresholdNumber) {
                     pCount = i2b2.UI.cfg.floorThresholdText + i2b2.UI.cfg.floorThresholdNumber;
                 } else {
                     pCount = pCount.toString() + i2b2.CRC.Obfuscate.noiseSeparator + i2b2.UI.cfg.obfuscatedDisplayNumber.toString();

@@ -28,7 +28,7 @@ i2b2.CRC.Obfuscate.obfuscatedValue = function(number, floorValue, obfuscateValue
     if (typeof floorThreshold === 'undefined') floorThreshold = 0;
 
     // floor threshold: a non-zero floorValue always applies, the UI config only applies if useFloorThreshold is set
-    if ((floorValue || i2b2.UI?.cfg?.useFloorThreshold) && (number <= floorThreshold)) {
+    if ((floorValue || i2b2.UI?.cfg?.useFloorThreshold || i2b2.PM.model.isObfuscated) && (number <= floorThreshold)) {
         let prefix = i2b2.UI?.cfg?.floorThresholdText;
         if (typeof prefix === 'undefined') prefix = "≤";
         return prefix + parseInt(floorThreshold).toLocaleString();
