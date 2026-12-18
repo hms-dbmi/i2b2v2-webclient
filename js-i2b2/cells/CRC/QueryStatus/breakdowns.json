@@ -10,20 +10,9 @@
   },
   "/^RPDO_/": { "DATAREQUESTSUPER": false },
   "/_REQUEST$/": { "DATAREQUESTSUPER": false },
-  "PATIENT_GENDER_COUNT_XML": {
-    "BARS": true,
-    "PIECHART": true,
-    "TABLE": true,
-    "DOWNLOAD": true
-  },
   "PATIENT_SEX_COUNT_SHRINE_XML": {
     "BARS": true,
     "PIECHART": true,
-    "TABLE": true,
-    "DOWNLOAD": true
-  },
-  "PATIENT_VITALSTATUS_COUNT_XML": {
-    "BARS": true,
     "TABLE": true,
     "DOWNLOAD": true
   },
@@ -33,22 +22,9 @@
     "TABLE": true,
     "DOWNLOAD": true
   },
-  "PATIENT_RACE_COUNT_XML": {
-    "BARS": true,
-    "TABLE": true,
-    "DOWNLOAD": true
-  },
   "PATIENT_RACE_COUNT_SHRINE_XML": {
     "BARS": true,
     "PIECHART": true,
-    "TABLE": true,
-    "DOWNLOAD": true
-  },
-  "PATIENT_AGE_COUNT_XML": {
-    "PIECHART": true,
-    "BARS": {
-      "maxLabelLength": 15
-    },
     "TABLE": true,
     "DOWNLOAD": true
   },
@@ -61,37 +37,13 @@
     "TABLE": true,
     "DOWNLOAD": true
   },
-  "PATIENT_LOS_XML": {
-    "BARS": true,
-    "TABLE": true,
-    "DOWNLOAD": true
-  },
   "PATIENT_SHRINE_LOS_XML": {
     "TABLE": true,
-    "DOWNLOAD": true
-  },
-  "PATIENT_TOP20MEDS_XML": {
-    "BARS": true,
-    "TABLE": {
-      "forceInitialDisplay": true
-    },
-    "DOWNLOAD": true
-  },
-  "PATIENT_TOP20DIAG_XML": {
-    "BARS": true,
-    "TABLE": {
-      "forceInitialDisplay": true
-    },
     "DOWNLOAD": true
   },
   "PATIENT_DIAG3_COUNT_XML": {
     "TABLE": true,
     "TABLEBARCHART": true,
-    "DOWNLOAD": true
-  },
-  "PATIENT_INOUT_XML": {
-    "BARS": true,
-    "TABLE": true,
     "DOWNLOAD": true
   },
   "PATIENT_PATHOGEN_TIMELINE_SHRINE_XML": {
